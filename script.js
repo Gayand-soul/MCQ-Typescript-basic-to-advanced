@@ -336,7 +336,16 @@ const codeElement = document.getElementById("code-snippet"); // Kodblock deklare
 const questionElement = document.getElementById("question"); //frågan deklareras
 const answerButtons = document.getElementById("answer-btn");//svarsalternativ deklareras
 
-const nextBtn = document.getElementById("next-btn"); //next button deklareras
+const nextBtn = document.getElementById("next-btn"); // NEXT BUTTON DECLARED
+
+//Nya buttons skapades - den 24 nov 2025
+const prevBtn = document.getElementById("prev-btn");
+
+const progressText = document.getElementById("progress");
+
+//Nya variablen - den 24 nov 2025
+let userAnswers = new Array(questions.length).fill(null);
+
 
 //skapa fråge-index
 let currentQuestionIndex = 0; //startas från 0
@@ -346,8 +355,10 @@ let score = 0;
 function startQuiz (){
     currentQuestionIndex = 0;
     score = 0;
-    nextBtn.innerHTML = "Next";
+    userAnswers = new Array(questions.length).fill(null);//nya ändringar-24 nov 2025
+    nextBtn.innerHTML = "Next";// NEXT BUTTON ÄNDRAD FÖR ATT ALLTID VISA "Next"
     showQuestion(); //när ovan principer är OK, då kallas denna funktionen
+    updateProgress();//nya ändringar-24 nov 2025
 }
 
 
@@ -381,18 +392,26 @@ function showQuestion(){
         //eventlisten to select answer
         button.addEventListener("click", selectAnswer);
     });
+
+    nextBtn.style.display = "block"; // NY ÄNDRING: NEXT BUTTON ALLTID VISAS
 }
 
+// Rensa tidigare svar
 function  resetState(){
-    nextBtn.style.display = "none";
+    //nextBtn.style.display = "none";// GAMMAL LOGIK FÖR ATT GÖRA NEXT OSYNLIG - KAN TAS BORT
     while(answerButtons.firstChild){
         answerButtons.removeChild(answerButtons.firstChild);
     }
 }
 //välja svar
+//Nya ändringar - den 24 nov 2025
 function selectAnswer(x){
     const selectedBtn = x.target; //valda svarsalternativ
     const isCorrect = selectedBtn.dataset.correct === "true";//kontroll= om svaret är korrekt
+    
+    //Nya ändringar - den 24 nov 2025
+    userAnswers[currentQuestionIndex] = selectedBtn.innerHTML;
+    
     if(isCorrect){
         selectedBtn.classList.add("correct");
         score++;
@@ -409,17 +428,27 @@ function selectAnswer(x){
         button.disabled = true;
     });
     nextBtn.style.display = "block";//vida "next" button!
+    updateProgress();//Nya ändringar - den 24 nov 2025
+     nextBtn.style.display = "block"; // NY ÄNDRING: SE TILL ATT NEXT ÄR SYNLIG EFTER SVAR
 
 }
+
+//Update Progress funkion-//Nya ändringar - den 24 nov 2025
+function updateProgress() {
+    const answered = userAnswers.filter(a => a !== null).length;
+    progressText.textContent = `Answered: ${answered} / ${questions.length}`;
+}
+
 
 
 //score function
 function showScore() {
     resetState();
     questionElement.innerHTML = `You scored ${score} out of ${questions.length}!`;
-    nextBtn.innerHTML = "Play Again!";
-    nextBtn.style.display = "block";
+    nextBtn.innerHTML = "Play Again!";// NY ÄNDRING: ÄNDRA TEXT PÅ NEXT EFTER SLUT
     codeElement.style.display = "none"; // Dölj kodblocket om det saknas kod
+    nextBtn.style.display = "block";// NY ÄNDRING: NEXT BUTTON ALLTID SYNLIG VID SCORE
+    
 }
 
 //visa nästa fråga eller invoke showscore funtion
@@ -427,6 +456,7 @@ function handleNextButton(){
     currentQuestionIndex++;
     if(currentQuestionIndex < questions.length){
         showQuestion();
+         nextBtn.innerHTML = "Next"; // NY ÄNDRING: ÅTERSTÄLL TEXT TILL "Next" NÄR MAN GÅR VIDARE
     }else{
         showScore();
     }
@@ -438,8 +468,19 @@ nextBtn.addEventListener("click", ()=>{
         handleNextButton();
     }else{
         startQuiz();
+         nextBtn.innerHTML = "Next"; // NY ÄNDRING: ÅTERSTÄLL TEXT TILL "Next" NÄR QUIZ STARTAS OM
     }
 });
+
+// Tillbaka-knapp
+prevBtn.addEventListener("click", () => {
+    if(currentQuestionIndex > 0){
+        currentQuestionIndex--;
+        showQuestion();
+        nextBtn.innerHTML = "Next"; // NY ÄNDRING: SE TILL ATT NEXT HAR KORREKT TEXT
+    }
+});
+
 
 //invoke start quiz!
 startQuiz();

@@ -83,9 +83,10 @@ body{
     margin: 20px auto 0;
     border-radius: 4px;
     cursor: pointer;
-    display: none;
+    display: block; /* alltid synlig */
 
 }
+
 /*..JS class= correct och incorrect får styling.*/
 .correct{
     background: #015023;
@@ -94,4 +95,62 @@ body{
 
 .incorrect{
     background: #f2a381; 
+}
+/*..Nya ändringar 24 nov 2025.............*/
+/* Container för kontroller */
+.controls {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Progress text */
+#progress {
+    font-weight: bold;
+    font-size: 16px;
+    color: #333;
+    margin-right: auto;
+}
+
+/* Gemensam stil för alla tre knappar */
+#prev-btn
+
+ {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #001e4d;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Hover-effekt */
+#prev-btn:hover
+ {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #4338ca, #4f46e5);
+}
+
+/* Aktiv knapptryck */
+#prev-btn:active{
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+/* Mobilanpassning */
+@media (max-width: 600px) {
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #prev-btn {
+        width: 100%;
+        text-align: center;
+    }
 }
